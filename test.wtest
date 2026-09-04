@@ -1,0 +1,48 @@
+import tomYJerry.*
+
+test "Al inicio la velocidad maxima de tom es 10 y su energia 50"{
+    assert.equals(10, tom.velocidadMaxima())
+    assert.equals(50, tom.energia())
+}
+
+test "tom se come a Jerry y su velocidad maxima pasa a ser 15.2 (su energia 102)"{
+    tom.comer(jerry)
+    assert.equals(15.2, tom.velocidadMaxima())
+    assert.equals(102, tom.energia())
+}
+
+test "tom corre 24 metros, su velocidad maxima pasa a ser 14(su energia 90)"{
+    tom.comer(jerry)
+    tom.correr(24)
+    assert.equals(14, tom.velocidadMaxima())
+    assert.equals(90, tom.energia())
+}
+
+test "tom ahora se come a nibbles, su velocidad maxima pasa a ser 18.7(su energia 137)"{
+    tom.comer(jerry)
+    tom.correr(24)
+    tom.comer(nibbles)
+    assert.equals(18.7, tom.velocidadMaxima())
+    assert.equals(137, tom.energia())
+}
+
+test "jerry cumple 3 años y tom se lo vuelve a comer, su velocidad maxima pasa a ser 25.9(su energia 209)"{
+    tom.comer(jerry)
+    tom.correr(24)
+    tom.comer(nibbles)
+    jerry.cumplirAnios()
+    tom.comer(jerry)
+    assert.equals(25.9, tom.velocidadMaxima())
+    assert.equals(209, tom.energia())
+}
+
+test "tom ahora corre 38 metros y su velocidad maxima pasa a ser 24(su energia 190)"{
+    tom.comer(jerry)
+    tom.correr(24)
+    tom.comer(nibbles)
+    jerry.cumplirAnios()
+    tom.comer(jerry)
+    tom.correr(38)
+    assert.equals(24, tom.velocidadMaxima())
+    assert.equals(190, tom.energia())
+}
